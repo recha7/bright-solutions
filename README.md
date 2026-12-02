@@ -30,7 +30,7 @@ To preview: double-click `index.html`. To publish: upload the whole folder (not 
 Videos play only while on screen. Keep the page to about 3 to 6 clips so it loads fast on phones.
 
 ## Add a poster or design
-In `index.html`, find `Posters and branding`, copy one `<figure>...</figure>` block, then change the image file name, the `alt` text and the caption. Put the picture in `media/`.
+Use the admin page, Our work tab (see below). Editing `index.html` by hand is only needed for the built-in backup copy.
 
 ## Feedback section (posts by itself, with photos)
 Visitors rate, write their name and location, add up to 3 photos as evidence, and tap "Post my feedback". Their post appears on the site straight away, stamped with the date and time (Nairobi time).
@@ -79,6 +79,21 @@ To change the Soft-copy books card, search for `Soft-copy books`.
 - To add books, edit the block of lines starting `Pride and Prejudice|Jane Austen` in `index.html`. Each line is `Title|Author|Genre|tags` with an optional `|pd` for public-domain books (F fiction, N non-fiction, S self-help, T textbooks). The page and the admin page count them automatically.
 - Mark a book Available or Reserved in the owner admin page (below). Everything else shows "On request".
 - Soft copies must be public-domain, openly licensed, or legitimately purchased or licensed. Add only titles you can supply.
+
+## Menu and service pages
+The site is now a service suite. The home page shows five service cards, and each card opens its own page: `data.html`, `graphics.html`, `documents.html`, `print-cyber.html` and `books.html`. They share one look (`pillar.css`) and the same menu bar and footer.
+- To change wording on a service page, open that file in Notepad and search for the sentence you want to change.
+- The menu bar and footer are the same text in every page. If you change them, ask Claude to regenerate the pages so they all stay the same.
+- `sitemap.xml` lists the home page and the five service pages. After you add or rename a page, submit the sitemap again in Search Console.
+- Old links such as `.../bright-solutions/#graphics` now forward to the matching service page.
+- Our work, the Library, Feedback and Contact are still sections of the home page for now.
+
+## Manage "Our work" from the admin page
+After you run `supabase-work.sql` (once, after the other three SQL files), the pictures and videos in Our work come from a list in Supabase. In the admin page open the Our work tab to add a picture or video, edit its title, caption or category, hide or show it, move it up or down, and delete it. Every change shows on the live site within seconds.
+- Pictures are shrunk automatically. Videos must be MP4 or WebM and under 25 MB. Keep clips short (10 to 15 seconds) and already compressed. Tick Wide only for landscape videos.
+- Your current work is copied into the list by the SQL file, so nothing disappears.
+- If the list cannot be read, or is empty, the website keeps the built-in copy of Our work that is inside `index.html`.
+- The website only reads the list when it is opened from your live address. A plain preview file keeps the built-in copy.
 
 ## Owner admin page (admin.html)
 Address: https://recha7.github.io/bright-solutions/admin.html. It is not linked from the site and is hidden from search engines. Only your email can use it.
